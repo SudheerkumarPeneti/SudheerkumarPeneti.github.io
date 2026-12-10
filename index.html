@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Academic website</title>
+<meta name="claude:search" content="A personal academic website for a scientific researcher, with sections for biography, research themes, publications, talks, teaching, news, CV and contact. Visitors filter and search the publication list and copy BibTeX entries. The top band shows a live simulation of self-propelled particles aligning into flocks on a cobalt background. Similar to an al-folio or Jekyll academic homepage.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, precise, scholarly; a physicist's homepage, not a brochure
+   IDEA: a journal title page — masthead, abstract, then numbered references
+   PICTURE: live active-matter simulation (Vicsek-style flocking) filling the masthead band
+   COLOUR and TYPE: cobalt field, white page, near-black ink, coral accent for links that matter; Source Serif 4 + Inter
+   LAYOUT: full-width cobalt masthead with name over the simulation, then a single reading column with sticky section links */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1322);--ink:light-dark(#141a26,#e6eaf2);--mute:light-dark(#5a6375,#9aa4b8);--line:light-dark(#e3e7ee,#24304a);--co:light-dark(#1f4fd8,#16337f);--acc:light-dark(#e0453a,#ff7a6e);--soft:light-dark(#f3f6fd,#141d33)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;font-weight:600;line-height:1.1;text-wrap:balance;margin:0}
+h2{font-size:clamp(28px,3.4vw,36px);margin-bottom:18px}
+a{color:var(--co);text-underline-offset:3px}:root[data-theme=dark] a,.dk a{color:#8fb0ff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) a{color:#8fb0ff}}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1000px;margin:0 auto}
+.scroll{overflow-x:auto}.scroll a{flex:none}html{scroll-padding-top:72px;scroll-behavior:smooth}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+nav.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav.top .in{max-width:1000px;margin:0 auto;display:flex;gap:4px;align-items:center;padding:0 max(5vw,16px)}
+nav.top b{font-family:"Source Serif 4",serif;font-size:18px;margin-right:auto;padding:14px 12px 14px 0;white-space:nowrap}
+nav.top .scroll{display:flex;gap:2px}
+nav.top a{color:var(--ink);text-decoration:none;padding:14px 10px;font-size:14.5px;border-bottom:2px solid transparent;white-space:nowrap}
+nav.top a:hover,nav.top a.on{border-color:var(--acc)}
+@media(max-width:700px){nav.top .in{flex-wrap:wrap}nav.top b{width:100%;padding-bottom:0}nav.top .scroll{width:100%}}
+</style>
+<nav class="top" aria-label="Sections"><div class="in"><b id="navname">Your Name</b><div class="scroll">
+<a href="#about">About</a><a href="#research">Research</a><a href="#publications">Publications</a><a href="#talks">Talks</a><a href="#teaching">Teaching</a><a href="#news">News</a><a href="#cv">CV</a><a href="#contact">Contact</a>
+</div></div></nav>
+
+<style>
+.mast{position:relative;background:#1f4fd8;color:#fff;overflow:hidden;min-height:clamp(340px,52vh,480px);display:flex;align-items:flex-end}
+:root[data-theme=dark] .mast{background:#16337f}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .mast{background:#16337f}}
+.mast canvas{position:absolute;inset:0;width:100%;height:100%}
+.mast .wrap{position:relative;width:100%;padding:0 max(5vw,16px) clamp(28px,4vw,48px)}
+.mast h1{font-size:clamp(40px,6vw,64px);letter-spacing:-.01em}
+.mast p{margin:10px 0 0;font-size:18px;max-width:46ch;opacity:.92}
+.mast .cap{position:absolute;right:max(5vw,16px);top:16px;font-size:13px;opacity:.75}
+</style>
+<header class="mast" id="top">
+<canvas id="sim" aria-label="Animation of self-propelled particles aligning into flocks"></canvas>
+<span class="cap">Live: Vicsek flocking, N = 420</span>
+<div class="wrap"><h1 id="name">Your Name</h1>
+<p>Postdoctoral researcher in theoretical biophysics · Your Institute, Your University</p></div>
+</header>
+
+<style>
+.note{background:var(--soft);border-bottom:1px solid var(--line);font-size:14px;color:var(--mute);padding:10px max(5vw,16px);text-align:center}
+.about{display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
+.ph{aspect-ratio:4/5;border-radius:6px;background:linear-gradient(160deg,var(--soft),var(--line));display:grid;place-items:center;color:var(--mute);font-size:13px;text-align:center;padding:10px}
+.about p{margin:0 0 14px;max-width:68ch}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.links a{border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:14px;text-decoration:none;min-height:40px;display:inline-flex;align-items:center}
+@media(max-width:600px){.about{grid-template-columns:1fr}.ph{max-width:160px}}
+</style>
+<p class="note">Sample content throughout — send me your details and I’ll replace it.</p>
+<section class="band" id="about"><div class="wrap about">
+<div class="ph">Your photo<br>(4:5 portrait)</div>
+<div>
+<h2>About</h2>
+<p>I am a postdoctoral researcher working at the interface of statistical physics and biology. I study how collective behaviour emerges in living matter — from bacterial colonies and cell monolayers to tissues — using theory, continuum models and particle-based simulations.</p>
+<p>Before this, I completed my PhD in physics, working on the mechanics of cellular aggregates and their coarse-grained description as active fluids.</p>
+<p>I am always happy to discuss collaborations; email is the best way to reach me.</p>
+<div class="links"><a href="#contact">Email</a><a href="https://scholar.google.com/">Google Scholar</a><a href="https://orcid.org/">ORCID</a><a href="https://arxiv.org/">arXiv</a><a href="#cv">CV</a></div>
+</div></div></section>
+
+<style>
+.themes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:28px}
+.themes h3{font-size:21px;margin-bottom:8px}.themes p{margin:0;color:var(--mute)}
+.themes svg{width:56px;height:56px;margin-bottom:10px}
+</style>
+<section class="band" id="research" style="background:var(--soft)"><div class="wrap">
+<h2>Research</h2>
+<div class="themes" id="themes"></div>
+</div></section>
+
+<style>
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}
+.tools input,.tools select{font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);min-height:44px}
+.tools input{flex:1 1 220px}
+.pubs{list-style:none;margin:0;padding:0}
+.yr{font-family:"Source Serif 4",serif;font-size:22px;margin:26px 0 8px;color:var(--mute)}
+.pub{display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:4px 12px;padding:14px 0;border-top:1px solid var(--line)}
+.pub .n{color:var(--mute);font-size:14px;padding-top:2px;text-align:right}
+.pub .t{font-weight:600}.pub .a{font-size:15px}.pub .me{text-decoration:underline;text-decoration-color:var(--acc);text-decoration-thickness:2px}
+.pub .v{font-size:15px;color:var(--mute);font-style:italic}
+.pub .b{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.pub .b a,.pub .b button{font:inherit;font-size:13px;border:1px solid var(--line);background:none;color:var(--ink);border-radius:4px;padding:4px 10px;cursor:pointer;text-decoration:none;min-height:32px}
+.tag{font-size:12px;padding:2px 8px;border-radius:4px;background:var(--soft);color:var(--mute);align-self:center}
+.pub pre{grid-column:2;background:var(--soft);padding:12px;border-radius:6px;font-size:13px;margin:8px 0 0;overflow-x:auto}
+.empty{color:var(--mute);padding:20px 0}
+</style>
+<section class="band" id="publications"><div class="wrap">
+<h2>Publications</h2>
+<div class="tools">
+<input id="q" type="search" placeholder="Search title, author, journal…" aria-label="Search publications">
+<select id="ty" aria-label="Type"><option value="">All types</option><option>Journal</option><option>Preprint</option><option>Thesis</option></select>
+</div>
+<div id="publist"></div>
+</div></section>
+
+<style>
+.list{list-style:none;margin:0;padding:0}
+.list li{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.list .d{color:var(--mute);font-size:14.5px;white-space:nowrap;padding-top:1px}
+.list .s{color:var(--mute);font-size:15px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:clamp(28px,5vw,64px)}
+@media(max-width:480px){.list li{grid-template-columns:1fr;gap:2px}}
+</style>
+<section class="band" id="talks" style="background:var(--soft)"><div class="wrap two">
+<div><h2>Talks</h2><ul class="list" id="talklist"></ul></div>
+<div id="teaching"><h2>Teaching</h2><ul class="list" id="teachlist"></ul></div>
+</div></section>
+
+<section class="band" id="news"><div class="wrap">
+<h2>News</h2><ul class="list" id="newslist"></ul>
+</div></section>
+
+<style>
+.cv{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:clamp(24px,4vw,48px)}
+.cv h3{font-size:20px;margin-bottom:6px}
+.cvbtn{display:inline-flex;align-items:center;min-height:44px;margin-top:22px;padding:10px 18px;border-radius:6px;background:var(--acc);color:#fff!important;text-decoration:none;font-weight:600}
+</style>
+<section class="band" id="cv" style="background:var(--soft)"><div class="wrap">
+<h2>Curriculum vitae</h2>
+<div class="cv">
+<div><h3>Positions</h3><ul class="list" id="poslist"></ul></div>
+<div><h3>Education</h3><ul class="list" id="edulist"></ul></div>
+</div>
+<a class="cvbtn" href="#contact">Full CV (PDF) — link to be added</a>
+</div></section>
+
+<style>
+.contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:24px}
+.contact div{border-top:2px solid var(--ink);padding-top:12px}
+.contact .k{font-size:14px;color:var(--mute)}
+.contact .v{font-size:17px;overflow-wrap:anywhere}
+.contact button{font:inherit;font-size:14px;margin-top:8px;min-height:40px;padding:6px 14px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);cursor:pointer}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;text-align:center;padding:24px 16px}
+</style>
+<section class="band" id="contact"><div class="wrap">
+<h2>Contact</h2>
+<div class="contact">
+<div><div class="k">Email</div><div class="v"><a href="mailto:your.name@university.edu">your.name@university.edu</a></div><button id="cp" type="button">Copy address</button></div>
+<div><div class="k">Office</div><div class="v">Room 0.00, Department of Physics<br>Your University, City, Country</div></div>
+<div><div class="k">Elsewhere</div><div class="v"><a href="https://orcid.org/">ORCID</a> · <a href="https://scholar.google.com/">Google Scholar</a> · <a href="https://github.com/">GitHub</a></div></div>
+</div>
+</div></section>
+<footer>© <span id="yr"></span> Your Name</footer>
+
+<script>
+{
+const ME='Your Name';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const themes=[
+ {t:'Active matter',d:'Self-propelled particles, motility-induced phase separation and the statistical mechanics of systems driven out of equilibrium at the level of each constituent.',i:'<circle cx="16" cy="20" r="6"/><path d="M22 20h10"/><circle cx="40" cy="38" r="6"/><path d="M34 38h-10"/><circle cx="20" cy="44" r="5"/>'},
+ {t:'Collective behaviour',d:'How local rules — alignment, quorum sensing, repulsion — produce flocks, swarms and patterns, and when continuum theories capture them.',i:'<path d="M8 40l8-6M20 38l8-6M32 36l8-6M14 26l8-6M26 24l8-6M38 22l8-6"/>'},
+ {t:'Cell and tissue mechanics',d:'Coarse-grained models of cellular aggregates, monolayers and tissues: topological defects, nematic order and how mechanics guides morphogenesis.',i:'<path d="M10 18l10-6 10 6v12l-10 6-10-6z"/><path d="M30 30l10-6 10 6v12l-10 6-10-6z"/>'}
+];
+document.getElementById('themes').innerHTML=themes.map(x=>`<div><svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" style="color:var(--acc)" aria-hidden="true">${x.i}</svg><h3>${esc(x.t)}</h3><p>${esc(x.d)}</p></div>`).join('');
+
+const pubs=[
+ {y:2026,ty:'Preprint',t:'Density wakes behind driven intruders in dense active suspensions',a:['Your Name','A. Collaborator','B. Supervisor'],v:'arXiv:2610.00000',url:'https://arxiv.org/'},
+ {y:2026,ty:'Journal',t:'Quorum sensing and short-range repulsion jointly control motility-induced phase separation',a:['Your Name','C. Coauthor'],v:'Physical Review Letters (sample)',url:'https://journals.aps.org/prl/'},
+ {y:2025,ty:'Journal',t:'Nematic order and topological defects on curved cellular monolayers',a:['D. Author','Your Name','B. Supervisor'],v:'Soft Matter (sample)',url:'https://pubs.rsc.org/en/journals/journalissues/sm'},
+ {y:2024,ty:'Journal',t:'Coarse-grained mechanics of cellular aggregates under compression',a:['Your Name','E. Mentor','B. Supervisor'],v:'Physical Review E (sample)',url:'https://journals.aps.org/pre/'},
+ {y:2023,ty:'Thesis',t:'Mechanics and collective dynamics of active cellular systems',a:['Your Name'],v:'PhD thesis, Your University',url:'https://theses.hal.science/'}
+];
+const q=document.getElementById('q'),ty=document.getElementById('ty'),pl=document.getElementById('publist');
+const bib=p=>{const k=p.a[0].split(' ').pop().toLowerCase()+p.y;return `@article{${k},\n  title   = {${p.t}},\n  author  = {${p.a.join(' and ')}},\n  journal = {${p.v}},\n  year    = {${p.y}}\n}`};
+function renderPubs(){
+ const s=q.value.trim().toLowerCase(),f=ty.value;
+ const L=pubs.map((p,i)=>({...p,n:pubs.length-i})).filter(p=>(!f||p.ty===f)&&(!s||(p.t+' '+p.a.join(' ')+' '+p.v).toLowerCase().includes(s)));
+ if(!L.length){pl.innerHTML='<p class="empty">No publications match this search.</p>';return}
+ let h='',yr=null;
+ for(const p of L){
+  if(p.y!==yr){if(yr!==null)h+='</ul>';h+=`<div class="yr">${p.y}</div><ul class="pubs">`;yr=p.y}
+  const au=p.a.map(x=>x===ME?`<span class="me">${esc(x)}</span>`:esc(x)).join(', ');
+  h+=`<li class="pub"><span class="n">[${p.n}]</span><div><div class="t">${esc(p.t)}</div><div class="a">${au}</div><div class="v">${esc(p.v)}</div>
+  <div class="b"><span class="tag">${esc(p.ty)}</span><a href="${esc(p.url)}">Link</a><button type="button" data-b="${p.n}" aria-expanded="false">BibTeX</button><button type="button" data-c="${p.n}">Copy BibTeX</button></div></div></li>`;
+ }
+ pl.innerHTML=h+'</ul>';
+}
+q.addEventListener('input',renderPubs);ty.addEventListener('change',renderPubs);
+pl.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ const n=+(b.dataset.b||b.dataset.c),p=pubs[pubs.length-n];
+ if(b.dataset.b){const li=b.closest('.pub'),ex=li.querySelector('pre');
+  if(ex){ex.remove();b.setAttribute('aria-expanded','false')}else{const pre=document.createElement('pre');pre.textContent=bib(p);li.appendChild(pre);b.setAttribute('aria-expanded','true')}}
+ else{navigator.clipboard.writeText(bib(p)).then(()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy BibTeX',1500)}).catch(()=>{b.textContent='Copy failed'})}
+});
+renderPubs();
+
+const li=(arr)=>arr.map(x=>`<li><span class="d">${esc(x[0])}</span><span>${esc(x[1])}${x[2]?`<br><span class="s">${esc(x[2])}</span>`:''}</span></li>`).join('');
+document.getElementById('talklist').innerHTML=li([
+ ['Nov 2026','Collective motion with quorum sensing','Invited seminar, Department of Physics, Sample University'],
+ ['Sep 2026','Density wakes in active suspensions','Contributed talk, Soft Matter Days (sample)'],
+ ['Jun 2026','Topological defects in cell monolayers','Poster, Gordon Research Conference (sample)']]);
+document.getElementById('teachlist').innerHTML=li([
+ ['2025–26','Statistical Physics (tutorials)','Undergraduate, third year'],
+ ['2024–25','Physics of Living Systems','Graduate course, guest lectures'],
+ ['2021–23','Mathematical Methods for Physicists','Teaching assistant']]);
+document.getElementById('newslist').innerHTML=li([
+ ['Oct 2026','New preprint on density wakes in dense active suspensions is on arXiv.'],
+ ['Sep 2026','Our paper on quorum sensing and repulsion is published in Physical Review Letters.'],
+ ['Sep 2026','Started as a postdoctoral researcher at Your University.'],
+ ['Jul 2026','Successfully defended my PhD thesis.']]);
+document.getElementById('poslist').innerHTML=li([
+ ['2026–','Postdoctoral researcher','Your Institute, Your University'],
+ ['2023–26','Doctoral researcher','PhD Laboratory, PhD University']]);
+document.getElementById('edulist').innerHTML=li([
+ ['2023–26','PhD in Physics','PhD University · supervised by B. Supervisor'],
+ ['2021–23','MSc in Theoretical Physics','Master University'],
+ ['2018–21','BSc in Physics','Bachelor University']]);
+
+document.getElementById('yr').textContent=new Date().getFullYear();
+const cp=document.getElementById('cp');
+cp.addEventListener('click',()=>navigator.clipboard.writeText('your.name@university.edu').then(()=>{cp.textContent='Copied'}).catch(()=>{cp.textContent='Copy failed — select the address'}));
+
+const links=[...document.querySelectorAll('nav.top .scroll a')],secs=links.map(a=>document.querySelector(a.getAttribute('href')));
+const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}},{rootMargin:'-40% 0px -55% 0px'});
+secs.forEach(s=>s&&io.observe(s));
+
+/* Vicsek flocking: constant speed, align with neighbours within radius R, angular noise eta */
+const cv=document.getElementById('sim'),cx=cv.getContext('2d'),N=420,R=28,v0=1.1,eta=0.32;
+let W=0,H=0,P=[];
+const size=()=>{const r=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);
+ if(!P.length)P=Array.from({length:N},()=>({x:Math.random()*W,y:Math.random()*H,a:Math.random()*Math.PI*2}))};
+const ro=new ResizeObserver(size);ro.observe(cv);size();
+const still=matchMedia('(prefers-reduced-motion: reduce)');
+function step(){
+ const R2=R*R,na=new Float64Array(N);
+ for(let i=0;i<N;i++){let sx=0,sy=0;const p=P[i];
+  for(let j=0;j<N;j++){let dx=P[j].x-p.x,dy=P[j].y-p.y;if(dx>W/2)dx-=W;else if(dx<-W/2)dx+=W;if(dy>H/2)dy-=H;else if(dy<-H/2)dy+=H;
+   if(dx*dx+dy*dy<R2){sx+=Math.cos(P[j].a);sy+=Math.sin(P[j].a)}}
+  na[i]=Math.atan2(sy,sx)+eta*(Math.random()-0.5)*Math.PI}
+ for(let i=0;i<N;i++){const p=P[i];p.a=na[i];p.x=(p.x+v0*Math.cos(p.a)+W)%W;p.y=(p.y+v0*Math.sin(p.a)+H)%H}
+}
+function draw(){
+ cx.clearRect(0,0,W,H);cx.lineCap='round';
+ for(const p of P){const c=Math.cos(p.a),s=Math.sin(p.a);
+  cx.strokeStyle='rgba(255,255,255,0.22)';cx.lineWidth=1.4;cx.beginPath();cx.moveTo(p.x-c*9,p.y-s*9);cx.lineTo(p.x,p.y);cx.stroke();
+  cx.fillStyle=(Math.abs(p.a%(Math.PI*2))<0.35)?'#ff8a7f':'rgba(255,255,255,0.85)';cx.beginPath();cx.arc(p.x,p.y,2.1,0,Math.PI*2);cx.fill()}
+ const g=cx.createLinearGradient(0,H*0.45,0,H);g.addColorStop(0,'rgba(12,24,80,0)');g.addColorStop(1,'rgba(12,24,80,0.55)');cx.fillStyle=g;cx.fillRect(0,H*0.45,W,H*0.55);
+}
+let run=true;new IntersectionObserver(e=>{run=e[0].isIntersecting}).observe(cv);
+function loop(){if(run&&!still.matches)step();draw();requestAnimationFrame(loop)}
+for(let k=0;k<60;k++)step();
+loop();
+}
+</script>
+</body>
+</html>
